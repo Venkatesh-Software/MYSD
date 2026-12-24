@@ -64,11 +64,11 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-white py-6">
-        <div className="wrap grid items-center gap-4 lg:grid-cols-[1fr_auto_auto]">
+      <section className="border-y border-line bg-white py-6 lg:py-8">
+        <div className="wrap grid gap-3 lg:grid-cols-[1fr_auto_auto] lg:items-center">
           <h2 className="text-xl">धाराशिव जिले में हैं और मदद चाहिए?</h2>
           <QuickHelp />
-          <HelplineWhatsApp settings={settings} text="WhatsApp हेल्पलाइन" />
+          <HelplineWhatsApp settings={settings} text="WhatsApp हेल्पलाइन" className="h-[52px]" />
         </div>
       </section>
 

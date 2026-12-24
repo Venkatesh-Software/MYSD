@@ -12,6 +12,8 @@ const line: Record<string, ReactNode> = {
   menu: <path d="M3 6h18M3 12h18M3 18h18" />,
   close: <path d="M5 5l14 14M19 5L5 19" />,
   prev: <path d="M15 5l-7 7 7 7" />,
+  down: <path d="M5 9l7 7 7-7" />,
+  check: <path d="M4 12.5l5.5 5.5L20 6.5" />,
   next: <path d="M9 5l7 7-7 7" />,
   drop: <><path d="M12 2.5s7 7.3 7 12a7 7 0 0 1-14 0c0-4.7 7-12 7-12z" /><path d="M12 11v6M9 14h6" /></>,
   heart: <><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.7l-1-1.1a5.5 5.5 0 1 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8z" /><path d="M5 12h4l1.5-3 3 6 1.5-3h4" /></>,
