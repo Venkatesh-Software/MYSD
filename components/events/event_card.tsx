@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { TestBadge } from "@/components/ui/bits";
 import { Icon } from "@/components/ui/icons";
-import { dateParts, formatDate, formatTime } from "@/lib/dates";
+import { PLACE_SOON, dateParts, formatDate, formatTime } from "@/lib/dates";
 import { talukaName } from "@/lib/talukas";
 import type { EventItem } from "@/lib/types";
 import { CalendarButton } from "./calendar_button";
@@ -38,7 +38,7 @@ export function EventCard({ event, past }: { event: EventItem; past: boolean }) 
         </p>
         <p className="flex items-start gap-1.5 text-[15px] text-muted">
           <Icon name="pin" className="mt-1 size-4" />
-          <span>{event.place}{event.taluka && ` · ${talukaName(event.taluka)} तालुका`}</span>
+          <span>{event.place ?? PLACE_SOON}{event.taluka && ` · ${talukaName(event.taluka)} तालुका`}</span>
         </p>
         <p className="mb-4 mt-2">{event.summary}</p>
         <div className="mt-auto flex flex-wrap gap-2">

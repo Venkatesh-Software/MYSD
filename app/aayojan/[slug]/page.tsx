@@ -9,7 +9,7 @@ import { Empty, JsonLd, ShareButtons, TestBadge } from "@/components/ui/bits";
 import { Icon } from "@/components/ui/icons";
 import { site } from "@/config/site";
 import { getData } from "@/lib/data";
-import { formatDate, formatTime, isPast, todayIST } from "@/lib/dates";
+import { PLACE_SOON, formatDate, formatTime, isPast, todayIST } from "@/lib/dates";
 import { pageMeta } from "@/lib/meta";
 import { talukaName } from "@/lib/talukas";
 
@@ -27,7 +27,7 @@ const find = async (params: Props["params"]) => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { event } = await find(params);
-  return event ? pageMeta(event.title, `${formatDate(event)}, ${event.place}। ${event.summary}`, `/aayojan/${event.slug}`) : {};
+  return event ? pageMeta(event.title, `${formatDate(event)}, ${event.place ?? PLACE_SOON}। ${event.summary}`, `/aayojan/${event.slug}`) : {};
 }
 
 export default async function EventPage({ params }: Props) {
@@ -41,7 +41,7 @@ export default async function EventPage({ params }: Props) {
   const rows = [
     { icon: "calendar", label: "तारीख", value: formatDate(event) },
     ...(event.time ? [{ icon: "clock", label: "समय", value: formatTime(event.time) }] : []),
-    { icon: "pin", label: "स्थान", value: event.place },
+    { icon: "pin", label: "स्थान", value: event.place ?? PLACE_SOON },
     ...(event.taluka ? [{ icon: "team", label: "आयोजक", value: `${talukaName(event.taluka)} तालुका` }] : []),
   ];
   return (
@@ -54,7 +54,7 @@ export default async function EventPage({ params }: Props) {
         image: site.url + (event.cover ?? "/opengraph-image"),
         eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         eventStatus: "https://schema.org/EventScheduled",
-        location: { "@type": "Place", name: event.place, address: { "@type": "PostalAddress", addressLocality: talukaName(event.taluka) || event.place, addressRegion: "Maharashtra", addressCountry: "IN" } },
+        location: { "@type": "Place", name: event.place ?? "Dharashiv district", address: { "@type": "PostalAddress", addressLocality: talukaName(event.taluka) || event.place || "Dharashiv", addressRegion: "Maharashtra", addressCountry: "IN" } },
         organizer: { "@type": "Organization", name: site.name, url: site.url },
       }} />
       <div className="relative h-44 md:h-72"><EventCover event={event} sizes="100vw" eager /></div>

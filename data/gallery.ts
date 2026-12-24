@@ -1,7 +1,7 @@
 import type { Photo } from "@/lib/types";
 
 const slugs = [
-  "test-mahesh-navami-mahotsav", "test-mahesh-navami-mahotsav", "test-mahesh-navami-mahotsav",
+  "test-career-margdarshan-shivir", "test-career-margdarshan-shivir", "test-career-margdarshan-shivir",
   "test-raktdan-shivir-omerga", "test-raktdan-shivir-omerga", "test-box-cricket-spardha",
 ];
 

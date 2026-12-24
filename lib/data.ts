@@ -28,7 +28,7 @@ async function load<T>(env: string, required: string[], parse: (rows: Row[]) => 
 export const getData = cache(async (): Promise<SiteData> => {
   const [members, events, seva, gallery, settings] = await Promise.all([
     load("SHEET_MEMBERS_CSV", ["full_name_english", "post", "section", "taluka", "ok_to_show_phone"], toMembers, seedMembers),
-    load("SHEET_EVENTS_CSV", ["slug", "title", "date", "place"], toEvents, seedEvents),
+    load("SHEET_EVENTS_CSV", ["slug", "title", "date"], toEvents, seedEvents),
     load("SHEET_SEVA_CSV", ["title", "line"], toSeva, seedSeva),
     load("SHEET_GALLERY_CSV", ["src"], toGallery, seedGallery),
     load("SHEET_SETTINGS_CSV", ["key", "value"], (r) => toSettings(r, seedSettings), seedSettings),

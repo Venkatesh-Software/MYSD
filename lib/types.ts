@@ -29,7 +29,8 @@ export type EventItem = {
   endDate?: string;
   /** 24 hour HH:MM */
   time?: string;
-  place: string;
+  /** Leave out until the venue is confirmed; pages then say it will be announced. */
+  place?: string;
   taluka?: TalukaSlug;
   summary: string;
   description?: string;

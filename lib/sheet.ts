@@ -99,15 +99,13 @@ export function toEvents(rows: Row[]): EventItem[] {
     if (seen.has(slug)) return warn("events", line, "slug is used twice"), [];
     const date = isoDate(r.date);
     if (!date) return warn("events", line, "date must be YYYY-MM-DD or DD/MM/YYYY"), [];
-    const place = opt(r.place);
-    if (!place) return warn("events", line, "place is empty"), [];
     const endDate = isoDate(r.endDate);
     if (endDate && endDate < date) return warn("events", line, "endDate is before date"), [];
     const t = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec((r.time ?? "").trim());
     if (opt(r.time) && !t) console.warn(`[sheet:events] row ${line}: time must be 24 hour HH:MM, shown without it`);
     seen.add(slug);
     return [{
-      slug, title, date, endDate, place,
+      slug, title, date, endDate, place: opt(r.place),
       time: t ? `${t[1]!.padStart(2, "0")}:${t[2]}` : undefined,
       taluka: parseTaluka(r.taluka ?? ""),
       summary: opt(r.summary) ?? "",

@@ -9,7 +9,7 @@ import { HelplineWhatsApp } from "@/components/ui/helpline";
 import { Icon } from "@/components/ui/icons";
 import { site } from "@/config/site";
 import { getData } from "@/lib/data";
-import { formatDate, sortEvents, todayIST } from "@/lib/dates";
+import { PLACE_SOON, formatDate, sortEvents, todayIST } from "@/lib/dates";
 import { socialLinks } from "@/lib/links";
 import { pageMeta } from "@/lib/meta";
 import { talukas } from "@/lib/talukas";
@@ -19,7 +19,8 @@ export const metadata = pageMeta(null, site.description, "/");
 export default async function Home() {
   const { members, events, seva, gallery, settings } = await getData();
   const { upcoming } = sortEvents(events, todayIST());
-  const next = upcoming[0];
+  // A confirmed event always wins over sample rows here.
+  const next = upcoming.find((e) => !e.isTest) ?? upcoming[0];
   const preview = [...members].sort((a, b) => Number(a.isTest ?? false) - Number(b.isTest ?? false)).slice(0, 4);
   const numbers = [
     { value: talukas.length, label: "तालुके", test: false },
@@ -56,7 +57,7 @@ export default async function Home() {
                 <span className="min-w-0 leading-snug">
                   <span className="block text-sm font-bold text-crimson">अगला आयोजन</span>
                   <span className="block font-bold">{next.title} {next.isTest && <TestBadge />}</span>
-                  <span className="block text-sm text-muted">{formatDate(next)} · {next.place}</span>
+                  <span className="block text-sm text-muted">{formatDate(next)} · {next.place ?? PLACE_SOON}</span>
                 </span>
               </Link>
             )}

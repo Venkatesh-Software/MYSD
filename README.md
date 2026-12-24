@@ -23,7 +23,7 @@ Seed content is in `data/*.ts`. To use a Google Sheet, make one tab per template
 2. Member rows need a filled `taluka` to appear in the taluka picker. A section named
    "... तालुका माहेश्वरी युवा संगठन" is a taluka team. "तालुका प्रतिनिधि" rows also show there.
 3. Event `contactIds` are member names in small letters with underscores, for example `kunal_ladda`.
-4. Seva icons: drop, heart, book, tree, cow, pin, team, calendar.
+4. An event `place` may stay empty until the venue is confirmed. Seva icons: drop, heart, book, tree, cow, pin, team, calendar.
 5. Photos go in `public/members/` and `public/gallery/`; the sheet holds only the file name.
 6. Mark sample rows with Y in `isTest` (`is_test` in the members tab). The demo ribbon and `noindex` go away
    when no test rows remain and `termConfirmed` is Y.

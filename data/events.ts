@@ -1,17 +1,16 @@
 import type { EventItem } from "@/lib/types";
 
-// Sample rows only. Dates are not real festival dates.
+// Rows with isTest are samples; their dates are not real.
 export const seedEvents: EventItem[] = [
   {
     slug: "test-raktdan-shivir-omerga", title: "TEST: रक्तदान शिविर, उमरगा", date: "2027-01-17", time: "10:00",
     place: "TEST स्थान, उमरगा", taluka: "omerga", summary: "नमूना आयोजन: रक्तदान शिविर की जानकारी यहाँ दिखेगी।",
     contactIds: ["kunal_ladda", "raman_mundada"], isTest: true,
   },
+  // Real. Jyeshtha Shukla Navami, checked for Dharashiv sunrise. Venue and programme are not announced yet.
   {
-    slug: "test-mahesh-navami-mahotsav", title: "TEST: महेश नवमी महोत्सव", date: "2027-03-14", endDate: "2027-03-15",
-    place: "TEST स्थान, धाराशिव", taluka: "dharashiv", summary: "शोभायात्रा, रक्तदान शिविर और सम्मान समारोह।",
-    description: "यह नमूना आयोजन है। असली तारीख, स्थान और कार्यक्रम संगठन से मिलने पर जोड़े जाएंगे।",
-    contactIds: ["test_member_1"], isTest: true,
+    slug: "mahesh-navami-2027", title: "महेश नवमी", date: "2027-06-12",
+    summary: "माहेश्वरी समाज का उत्पत्ति दिवस। कार्यक्रम और स्थान की जानकारी जल्द घोषित होगी।",
   },
   {
     slug: "test-career-margdarshan-shivir", title: "TEST: करियर मार्गदर्शन शिविर", date: "2027-07-25", time: "11:00",

@@ -21,6 +21,8 @@ export function formatTime(time: string) {
   return `${part} ${h % 12 || 12}:${String(min).padStart(2, "0")} बजे`;
 }
 
+export const PLACE_SOON = "स्थान जल्द घोषित होगा";
+
 /** Today in India as YYYY-MM-DD, whatever the server time zone. */
 export const todayIST = () => new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10);
 

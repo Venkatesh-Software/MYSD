@@ -56,7 +56,7 @@ export function buildIcs(e: EventItem, url: string, now = new Date()) {
       `DTSTAMP:${now.toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
       ...when,
       `SUMMARY:${esc(e.title)}`,
-      `LOCATION:${esc(e.place)}`,
+      ...(e.place ? [`LOCATION:${esc(e.place)}`] : []),
       `DESCRIPTION:${esc(`${e.summary}\n${url}`)}`,
       `URL:${url}`,
       "END:VEVENT",
