@@ -1,0 +1,11 @@
+node_modules
+.next
+.env*
+!.env.example
+.vercel
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+# Filled team sheets hold private mobile numbers. Only empty templates belong in git.
+data/*.csv
+!data/*_template.csv

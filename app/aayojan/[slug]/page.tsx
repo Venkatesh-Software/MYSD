@@ -1,0 +1,96 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { CalendarButton } from "@/components/events/calendar_button";
+import { EventCover } from "@/components/events/event_card";
+import { PhotoGrid } from "@/components/gallery/photo_grid";
+import { ContactCard, contactGrid } from "@/components/team/member";
+import { Empty, JsonLd, ShareButtons, TestBadge } from "@/components/ui/bits";
+import { Icon } from "@/components/ui/icons";
+import { site } from "@/config/site";
+import { getData } from "@/lib/data";
+import { formatDate, formatTime, isPast, todayIST } from "@/lib/dates";
+import { pageMeta } from "@/lib/meta";
+import { talukaName } from "@/lib/talukas";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateStaticParams() {
+  return (await getData()).events.map(({ slug }) => ({ slug }));
+}
+
+const find = async (params: Props["params"]) => {
+  const { slug } = await params;
+  const data = await getData();
+  return { ...data, event: data.events.find((e) => e.slug === slug) };
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { event } = await find(params);
+  return event ? pageMeta(event.title, `${formatDate(event)}, ${event.place}। ${event.summary}`, `/aayojan/${event.slug}`) : {};
+}
+
+export default async function EventPage({ params }: Props) {
+  const { event, members, gallery } = await find(params);
+  if (!event) notFound();
+  const past = isPast(event, todayIST());
+  const contacts = (event.contactIds ?? []).flatMap((id) => members.find((m) => m.id === id) ?? []);
+  const photos = gallery.filter((p) => p.eventSlug === event.slug);
+  const path = `/aayojan/${event.slug}`;
+  const multiDay = event.endDate && event.endDate !== event.date;
+  const rows = [
+    { icon: "calendar", label: "तारीख", value: formatDate(event) },
+    ...(event.time ? [{ icon: "clock", label: "समय", value: formatTime(event.time) }] : []),
+    { icon: "pin", label: "स्थान", value: event.place },
+    ...(event.taluka ? [{ icon: "team", label: "आयोजक", value: `${talukaName(event.taluka)} तालुका` }] : []),
+  ];
+  return (
+    <>
+      <JsonLd data={{
+        "@context": "https://schema.org", "@type": "Event", name: event.title,
+        startDate: event.time ? `${event.date}T${event.time}:00+05:30` : event.date,
+        ...(multiDay ? { endDate: event.endDate } : {}),
+        description: event.description ?? event.summary, url: site.url + path,
+        image: site.url + (event.cover ?? "/opengraph-image"),
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        eventStatus: "https://schema.org/EventScheduled",
+        location: { "@type": "Place", name: event.place, address: { "@type": "PostalAddress", addressLocality: talukaName(event.taluka) || event.place, addressRegion: "Maharashtra", addressCountry: "IN" } },
+        organizer: { "@type": "Organization", name: site.name, url: site.url },
+      }} />
+      <div className="relative h-44 md:h-72"><EventCover event={event} sizes="100vw" eager /></div>
+      <div className="wrap py-8">
+        <Link href="/aayojan" className="text-link">सभी आयोजन</Link>
+        <h1 className="mt-1 font-title text-[clamp(30px,4.6vw,48px)] text-footer">{event.title} {event.isTest && <TestBadge />}</h1>
+        <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {rows.map((r) => (
+            <div key={r.label} className="card flex items-center gap-3 p-4">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-haldi text-crimson"><Icon name={r.icon} /></span>
+              <div><dt className="text-sm text-muted">{r.label}</dt><dd className="font-bold leading-snug">{r.value}</dd></div>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-6 max-w-[42em] text-lg">{event.summary}</p>
+        {event.description && <p className="mt-3 max-w-[42em] whitespace-pre-line">{event.description}</p>}
+        <div className="mt-6 flex flex-wrap gap-3">
+          <ShareButtons title={event.title} path={path} />
+          {!past && <CalendarButton event={event} />}
+          {event.mapUrl && <a className="btn btn-white" href={event.mapUrl} target="_blank" rel="noopener noreferrer"><Icon name="pin" />Google Maps पर देखें</a>}
+        </div>
+      </div>
+      {contacts.length > 0 && (
+        <section className="band bg-white">
+          <div className="wrap">
+            <h2 className="section-title mb-5">आयोजन के लिए संपर्क</h2>
+            <ul className={contactGrid}>{contacts.map((m) => <ContactCard key={m.id} m={m} />)}</ul>
+          </div>
+        </section>
+      )}
+      <section id="photo" className="band">
+        <div className="wrap">
+          <h2 className="section-title mb-5">फोटो</h2>
+          {photos.length ? <PhotoGrid photos={photos} /> : <Empty>फोटो आयोजन के बाद जोड़ी जाएंगी</Empty>}
+        </div>
+      </section>
+    </>
+  );
+}
