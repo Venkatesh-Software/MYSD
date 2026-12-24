@@ -57,15 +57,12 @@ export const Empty = ({ children }: { children: ReactNode }) => (
 
 export const StructureSteps = () => (
   <ol className="grid max-w-[680px] gap-2">
-    {structure.map((name, i) => {
-      const us = name === site.name;
-      return (
-        <li key={name} className={`flex items-center gap-3 rounded-btn px-4 py-3 ${us ? "border-2 border-saffron bg-haldi font-bold" : "border border-line bg-cream font-medium"}`}>
-          <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-crimson font-latin text-sm font-extrabold text-white">{i + 1}</span>
-          {name}
-        </li>
-      );
-    })}
+    {structure.map((name, i) => (
+      <li key={name} className="flex items-center gap-3 rounded-btn border border-line bg-cream px-4 py-3 font-medium">
+        <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-crimson font-latin text-sm font-extrabold text-white">{i + 1}</span>
+        <span className="pt-0.5">{name}</span>
+      </li>
+    ))}
   </ol>
 );
 

@@ -5,6 +5,7 @@ You are building a real website for **धाराशिव जिल्हा �
 > **Changes decided after this brief (these win over the text below):**
 > 1. This is an information site only. No joining: the /judiye page, the जुड़िए band and every "संगठन से जुड़ें" button are removed. Social icons sit in the footer.
 > 2. The home heading is the name itself: धाराशिव जिल्हा माहेश्वरी युवा संगठन.
+> 3. संगठन संरचना: all four steps look the same. No highlighted row, because it read as a selected option.
 
 ## 1. What the site is for
 1. **Help first.** Someone in Dharashiv district needs help (a local contact, guidance, support on a trip to Tuljapur, anything). On a phone they pick their taluka and call or WhatsApp the nearest office bearer in one tap. A general WhatsApp helpline button is always visible.
