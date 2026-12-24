@@ -2,6 +2,10 @@
 
 You are building a real website for **धाराशिव जिल्हा माहेश्वरी युवा संगठन** (Dharashiv Jilha Maheshwari Yuva Sangathan, short name **MYSD**), the district youth body of the Maheshwari community in Dharashiv district (formerly Osmanabad), Maharashtra. I am Rishikesh Mundada (call me Shyam ji), a Next.js and TypeScript developer. This file replaces any earlier MYSD prompt. Read all of it, reply with your plan in a few lines, then build step by step. Ask me before any big decision.
 
+> **Changes decided after this brief (these win over the text below):**
+> 1. This is an information site only. No joining: the /judiye page, the जुड़िए band and every "संगठन से जुड़ें" button are removed. Social icons sit in the footer.
+> 2. The home heading is the name itself: धाराशिव जिल्हा माहेश्वरी युवा संगठन.
+
 ## 1. What the site is for
 1. **Help first.** Someone in Dharashiv district needs help (a local contact, guidance, support on a trip to Tuljapur, anything). On a phone they pick their taluka and call or WhatsApp the nearest office bearer in one tap. A general WhatsApp helpline button is always visible.
 2. **Show the sangathan.** The home page tells visitors what MYSD does: upcoming events, seva work, photos, the team, how the body is structured, and how a young Maheshwari can join.

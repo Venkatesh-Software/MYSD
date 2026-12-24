@@ -50,7 +50,7 @@ export default async function About() {
           <AdhyakshMessage settings={settings} />
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/sampark/team" className="btn btn-crimson">पूरी टीम देखें</Link>
-            <Link href="/judiye" className="btn btn-white">संगठन से जुड़ें</Link>
+            <Link href="/sampark" className="btn btn-white">संपर्क करें</Link>
           </div>
         </div>
       </section>

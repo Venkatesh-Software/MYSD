@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { Chinh, TestBadge } from "@/components/ui/bits";
 import { HelplineCall, HelplineWhatsApp } from "@/components/ui/helpline";
+import { Icon } from "@/components/ui/icons";
 import { site } from "@/config/site";
+import { socialLinks } from "@/lib/links";
 import type { Settings } from "@/lib/types";
 
 export const DemoRibbon = () => (
@@ -12,7 +14,7 @@ export const DemoRibbon = () => (
 
 const links = [
   ["/", "मुख्य पृष्ठ"], ["/aayojan", "आयोजन"], ["/#seva", "सेवा कार्य"], ["/gallery", "गैलरी"],
-  ["/sangathan", "संगठन परिचय"], ["/sampark/team", "हमारी टीम"], ["/sampark", "संपर्क"], ["/judiye", "संगठन से जुड़ें"],
+  ["/sangathan", "संगठन परिचय"], ["/sampark/team", "हमारी टीम"], ["/sampark", "संपर्क"],
 ] as const;
 
 export const Footer = ({ settings }: { settings: Settings }) => (
@@ -33,6 +35,11 @@ export const Footer = ({ settings }: { settings: Settings }) => (
       <div className="grid content-start gap-3">
         <HelplineWhatsApp settings={settings} text="WhatsApp हेल्पलाइन" />
         <HelplineCall settings={settings} />
+        <div className="flex justify-center gap-3 empty:hidden">
+          {socialLinks(settings).map((s) => (
+            <a key={s.icon} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid size-12 place-items-center rounded-full bg-white text-crimson"><Icon name={s.icon} className="size-6" /></a>
+          ))}
+        </div>
       </div>
     </div>
     <p className="wrap mt-8 text-sm">© 2026 {site.name}</p>

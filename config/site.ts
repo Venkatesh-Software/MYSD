@@ -3,9 +3,10 @@ export const site = {
   nameEnglish: "Dharashiv Jilha Maheshwari Yuva Sangathan",
   shortName: "MYSD",
   motto: "सेवा · त्याग · सदाचार",
-  url: "https://mysd.zenwebx.com",
+  /** The address the site is really served from. Set in next.config.ts. */
+  url: process.env.SITE_URL ?? "https://mysd.zenwebx.com",
   description:
-    "धाराशिव जिले के माहेश्वरी युवाओं का संगठन। अपने तालुके के पदाधिकारी से कॉल या WhatsApp पर मदद लें, आयोजन और सेवा कार्य देखें और संगठन से जुड़ें।",
+    "धाराशिव जिल्हा माहेश्वरी युवा संगठन। अपने तालुके के पदाधिकारी से कॉल या WhatsApp पर मदद लें और आयोजन, सेवा कार्य और टीम देखें।",
 } as const;
 
 export const structure = [

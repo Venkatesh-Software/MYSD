@@ -10,6 +10,7 @@ import { Icon } from "@/components/ui/icons";
 import { site } from "@/config/site";
 import { getData } from "@/lib/data";
 import { formatDate, sortEvents, todayIST } from "@/lib/dates";
+import { socialLinks } from "@/lib/links";
 import { pageMeta } from "@/lib/meta";
 import { talukas } from "@/lib/talukas";
 
@@ -25,11 +26,7 @@ export default async function Home() {
     { value: members.length, label: "पदाधिकारी", test: members.some((m) => m.isTest) },
     { value: events.length, label: "आयोजन", test: events.some((e) => e.isTest) },
   ];
-  const social = [
-    { href: settings.whatsappChannel, icon: "whatsapp", label: "WhatsApp चैनल" },
-    { href: settings.instagram, icon: "instagram", label: "Instagram" },
-    { href: settings.facebook, icon: "facebook", label: "Facebook" },
-  ].filter((s) => s.href);
+  const social = socialLinks(settings);
 
   return (
     <>
@@ -46,12 +43,12 @@ export default async function Home() {
           </div>
           <div>
             <JaiMahesh />
-            <h1 className="mt-3 font-title text-[clamp(30px,4.6vw,48px)] text-footer">धाराशिव जिले के माहेश्वरी युवाओं का संगठन</h1>
+            <h1 className="mt-3 font-title text-[clamp(30px,4.6vw,48px)] text-footer">{site.name}</h1>
             <p className="mt-2 text-xl font-bold text-crimson">{site.motto}</p>
             <p className="mt-2 max-w-[34em] text-lg">आठ तालुकों के माहेश्वरी युवा एक साथ: सेवा कार्य, सांस्कृतिक आयोजन और ज़रूरत में एक दूसरे का साथ।</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/sampark" className="btn btn-crimson">मदद चाहिए? संपर्क करें</Link>
-              <Link href="/judiye" className="btn btn-white">संगठन से जुड़ें</Link>
+              <Link href="/sampark/team" className="btn btn-white">हमारी टीम</Link>
             </div>
             {next && (
               <Link href={`/aayojan/${next.slug}`} className="card mt-5 flex max-w-md items-center gap-3 p-3 hover:border-saffron">
@@ -145,22 +142,6 @@ export default async function Home() {
           <SectionHead title="हमारी टीम" />
           <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">{preview.map((m) => <MemberCard key={m.id} m={m} />)}</ul>
           <div className="mt-6 text-center"><Link href="/sampark/team" className="btn btn-crimson">पूरी टीम देखें</Link></div>
-        </div>
-      </section>
-
-      <section className="bg-crimson py-12 text-center text-white">
-        <div className="wrap">
-          <h2 className="font-title text-[clamp(24px,3vw,32px)]">आप भी माहेश्वरी युवा संगठन से जुड़ें</h2>
-          <Link href="/judiye" className="btn btn-white mt-5">संगठन से जुड़ें</Link>
-          {social.length > 0 && (
-            <ul className="mt-5 flex justify-center gap-3">
-              {social.map((s) => (
-                <li key={s.icon}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid size-12 place-items-center rounded-full bg-white text-crimson"><Icon name={s.icon} className="size-6" /></a>
-                </li>
-              ))}
-            </ul>
-          )}
         </div>
       </section>
     </>
