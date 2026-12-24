@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Lora, Noto_Sans_Devanagari, Nunito } from "next/font/google";
 import type { ReactNode } from "react";
-import { BottomBar, DemoRibbon, Footer } from "@/components/layout/chrome";
+import { BottomBar, DemoRibbon, Footer, HelplineButtons } from "@/components/layout/chrome";
 import { Header } from "@/components/layout/header";
 import { ToastHost } from "@/components/ui/toast";
 import { site } from "@/config/site";
@@ -35,7 +35,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:bg-white focus:p-3">मुख्य सामग्री पर जाएं</a>
         {hasTest && <DemoRibbon />}
-        <Header />
+        <Header actions={<HelplineButtons settings={settings} />} />
         <main id="main">{children}</main>
         <Footer settings={settings} />
         <BottomBar settings={settings} />

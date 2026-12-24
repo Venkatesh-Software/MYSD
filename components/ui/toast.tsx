@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "./icons";
 
 const EVENT = "mysd:toast";
@@ -9,13 +9,20 @@ export const toast = (text: string) => window.dispatchEvent(new CustomEvent<stri
 export function ToastHost() {
   const [text, setText] = useState("");
   const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     const show = (e: Event) => {
       setText((e as CustomEvent<string>).detail);
       setOpen(true);
+      // As a popover the message also appears above an open menu or photo. Reopening puts it on top.
+      box.current?.hidePopover?.();
+      box.current?.showPopover?.();
       clearTimeout(timer);
-      timer = setTimeout(() => setOpen(false), 3200);
+      timer = setTimeout(() => {
+        setOpen(false);
+        box.current?.hidePopover?.();
+      }, 3200);
     };
     window.addEventListener(EVENT, show);
     return () => {
@@ -25,8 +32,10 @@ export function ToastHost() {
   }, []);
   return (
     <div
+      ref={box}
+      popover="manual"
       role="status"
-      className={`pointer-events-none fixed bottom-24 left-1/2 z-50 w-max max-w-[92vw] -translate-x-1/2 rounded-xl bg-footer px-5 py-3 text-center text-white transition-opacity ${open ? "opacity-100" : "opacity-0"}`}
+      className={`pointer-events-none fixed inset-auto bottom-24 left-1/2 m-0 border-0 z-50 w-max max-w-[92vw] -translate-x-1/2 rounded-xl bg-footer px-5 py-3 text-center text-white transition-opacity ${open ? "opacity-100" : "opacity-0"}`}
     >
       {text}
     </div>

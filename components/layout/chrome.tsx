@@ -46,9 +46,15 @@ export const Footer = ({ settings }: { settings: Settings }) => (
   </footer>
 );
 
-export const BottomBar = ({ settings }: { settings: Settings }) => (
-  <div className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-2 gap-2 border-t border-line bg-white px-3 pt-2.5 pb-[max(10px,env(safe-area-inset-bottom))] bar:hidden">
+export const HelplineButtons = ({ settings }: { settings: Settings }) => (
+  <>
     <HelplineCall settings={settings} />
     <HelplineWhatsApp settings={settings} text="WhatsApp" />
+  </>
+);
+
+export const BottomBar = ({ settings }: { settings: Settings }) => (
+  <div className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-2 gap-2 border-t border-line bg-white px-3 pt-2.5 pb-[max(10px,env(safe-area-inset-bottom))] bar:hidden">
+    <HelplineButtons settings={settings} />
   </div>
 );

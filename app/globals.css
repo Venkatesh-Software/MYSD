@@ -32,6 +32,8 @@
   button, select, summary { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--color-saffron); outline-offset: 2px; }
   dialog { margin: auto; }
+  /* The page behind an open menu or photo must not scroll. */
+  html:has(dialog[open]) { overflow: hidden; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 }
 
