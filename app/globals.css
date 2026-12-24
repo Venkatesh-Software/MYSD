@@ -12,48 +12,53 @@
   --color-muted: #7b6b63;
   --color-line: #eedfcf;
   --color-footer: #2a1612;
-  --color-whatsapp: #1fa855;
+  /* Deeper than the usual #1fa855 so medium weight white text stays readable on it. */
+  --color-whatsapp: #15803d;
+  --color-whatsapp-dark: #126b34;
   --color-test: #fff1c2;
   --color-test-ink: #8a5a00;
 
   --font-sans: var(--font-deva), var(--font-nunito), system-ui, sans-serif;
   --font-latin: var(--font-nunito), var(--font-deva), sans-serif;
-  --font-title: var(--font-lora), var(--font-deva), serif;
+  --font-title: var(--font-lora), var(--font-tiro), serif;
 
-  --radius-card: 16px;
-  --radius-btn: 14px;
+  --radius-card: 12px;
+  --radius-btn: 10px;
   --breakpoint-bar: 820px;
 }
 
 @layer base {
   html { color-scheme: light; scroll-padding-top: 84px; }
-  body { @apply bg-cream font-sans text-base leading-relaxed text-ink; overflow-x: clip; }
-  h1, h2, h3 { line-height: 1.3; font-weight: 700; }
+  body { @apply bg-cream font-sans text-base leading-[1.7] text-ink; overflow-x: clip; font-synthesis: none; }
+  h1, h2, h3 { line-height: 1.35; font-weight: 500; }
+  b, strong { font-weight: 600; }
   button, select, summary { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--color-saffron); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--color-saffron); outline-offset: 2px; }
   dialog { margin: auto; }
   /* The page behind an open menu or photo must not scroll. */
   html:has(dialog[open]) { overflow: hidden; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 }
 
+/* Type rule: titles use the serif at normal weight, labels and buttons are medium. Nothing is bolder than 600. */
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-[1140px] px-4 sm:px-8; }
-  .band { @apply py-10 md:py-14; }
-  .section-title { @apply font-title text-footer; font-size: clamp(24px, 3vw, 32px); }
-  .btn { @apply inline-flex min-h-[50px] items-center justify-center gap-2 rounded-btn px-5 pb-1.5 pt-2.5 text-center text-base font-bold leading-tight; }
-  /* Devanagari sits about 2px high in its line, so text is nudged down while icons stay centred. */
-  .btn svg { margin-top: -4px; }
+  .wrap { @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8; }
+  .band { @apply py-12 md:py-[72px]; }
+  .page-title { @apply font-title font-normal text-footer; font-size: clamp(32px, 4.2vw, 46px); line-height: 1.3; }
+  .section-title { @apply font-title font-normal text-footer; font-size: clamp(25px, 2.7vw, 32px); }
+  .btn { @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-btn border border-transparent px-5 pb-1.5 pt-2 text-center text-base font-medium leading-tight transition-colors; }
+  /* Devanagari sits slightly high in its line, so text is nudged down while icons stay centred. */
+  .btn svg { margin-top: -2px; }
   .btn-crimson { @apply bg-crimson text-white hover:bg-maroon; }
-  .btn-white { @apply border border-line bg-white text-ink hover:border-saffron; }
-  /* White on this green needs large bold text (19px) to stay readable. */
-  .btn-whatsapp { @apply bg-whatsapp text-[19px] text-white; }
-  .btn-small { @apply min-h-11 px-4 text-[15px]; }
-  .chip { @apply min-h-11 rounded-full border border-line bg-white px-4 pb-1.5 pt-2.5 font-bold; }
+  .btn-white { @apply border-line bg-white text-ink hover:border-muted; }
+  .btn-whatsapp { @apply bg-whatsapp text-white hover:bg-whatsapp-dark; }
+  .btn-dark { @apply border-white/25 text-white hover:border-white/70; }
+  .chip { @apply min-h-11 rounded-full border border-line bg-white px-4 pb-1.5 pt-2 text-[15px] font-medium leading-tight transition-colors hover:border-muted; }
   .chip[aria-pressed="true"] { @apply border-crimson bg-crimson text-white; }
   .card { @apply rounded-card border border-line bg-white; }
-  .field { @apply min-h-[50px] w-full rounded-btn border border-muted bg-white px-4 text-base text-ink; }
-  .text-link { @apply inline-flex min-h-11 items-center font-bold text-crimson underline underline-offset-4 hover:text-maroon; }
+  .field { @apply min-h-[46px] w-full rounded-btn border border-muted/60 bg-white px-4 text-base text-ink placeholder:text-muted; }
+  .text-link { @apply inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-crimson underline-offset-4 hover:underline; }
+  .text-link svg { margin-top: -3px; }
   .rail { scrollbar-width: none; }
   .rail::-webkit-scrollbar { display: none; }
 }

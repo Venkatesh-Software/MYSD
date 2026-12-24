@@ -1,5 +1,5 @@
 import { TeamDirectory } from "@/components/team/directory";
-import { Chinh, ShareButtons, TestBadge } from "@/components/ui/bits";
+import { ShareButtons, TestBadge } from "@/components/ui/bits";
 import { site } from "@/config/site";
 import { getData } from "@/lib/data";
 import { pageMeta } from "@/lib/meta";
@@ -9,19 +9,16 @@ export const metadata = pageMeta("हमारी टीम", "धाराश�
 export default async function Team() {
   const { members, settings } = await getData();
   const tests = members.filter((m) => m.isTest).length;
-  const pill = "rounded-full border px-4 py-1 text-[15px]";
   return (
     <>
-      <div className="bg-linear-to-b from-haldi to-cream px-4 pb-4 pt-8 text-center">
-        <Chinh size={96} eager className="mx-auto p-1" />
-        <p className="mt-3">{site.name}</p>
-        <h1 className="font-title text-[clamp(30px,4vw,40px)] text-footer">हमारी टीम</h1>
-        <p lang="en" className="font-latin font-semibold text-crimson">Meet the Team</p>
-        <div className="my-4 flex flex-wrap justify-center gap-2">
-          <span className={`${pill} border-crimson bg-crimson text-white`}>{settings.termLabel} {!settings.termConfirmed && <TestBadge />}</span>
-          <span className={`${pill} border-line bg-white`}>{members.length} सदस्य{tests > 0 && ` · ${tests} TEST`}</span>
+      <div className="wrap flex flex-col gap-6 pb-8 pt-10 md:flex-row md:items-end md:justify-between md:pt-14">
+        <div>
+          <h1 className="page-title">हमारी टीम</h1>
+          <p className="mt-1 text-muted">
+            {settings.termLabel} {!settings.termConfirmed && <TestBadge />} · {members.length} सदस्य{tests > 0 && ` (${tests} TEST)`}
+          </p>
         </div>
-        <div className="flex flex-wrap justify-center gap-3">
+        <div className="flex flex-wrap gap-2">
           <ShareButtons title={`हमारी टीम | ${site.name}`} path="/sampark/team" />
         </div>
       </div>

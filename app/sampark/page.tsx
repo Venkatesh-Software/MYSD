@@ -24,27 +24,23 @@ export default async function Sampark() {
   const { members, settings } = await getData();
   return (
     <>
-      <section className="bg-linear-160 from-haldi to-cream to-60%">
-        <div className="wrap grid items-center gap-7 py-8 bar:grid-cols-[1.15fr_.85fr] bar:py-14">
-          <div className="bar:order-last">
-            <Chinh size={320} eager className="mx-auto w-40 p-2 shadow-[0_0_0_10px_#fff3d6] bar:w-72" />
+      <section className="wrap grid items-center gap-8 py-10 bar:grid-cols-[1.3fr_.7fr] bar:py-16">
+        <Chinh size={320} eager className="w-28 bar:order-last bar:mx-auto bar:w-64" />
+        <div>
+          <JaiMahesh />
+          <h1 className="page-title">धाराशिव जिले में हैं और मदद चाहिए?</h1>
+          <p className="mt-4 max-w-[34em] text-[17px]">माहेश्वरी युवा संगठन आपकी मदद के लिए बस एक कॉल दूर है। अपने तालुके के पदाधिकारी से सीधे कॉल या WhatsApp पर संपर्क करें।</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <HelplineWhatsApp settings={settings} />
+            <HelplineCall settings={settings} />
           </div>
-          <div>
-            <JaiMahesh />
-            <h1 className="mt-3 font-title text-[clamp(30px,4.6vw,48px)] text-footer">धाराशिव जिले में हैं और मदद चाहिए?</h1>
-            <p className="mt-2 max-w-[34em] text-lg">माहेश्वरी युवा संगठन आपकी मदद के लिए बस एक कॉल दूर है। अपने तालुके के पदाधिकारी से सीधे कॉल या WhatsApp पर संपर्क करें।</p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <HelplineWhatsApp settings={settings} />
-              <HelplineCall settings={settings} />
-            </div>
-            <p className="mt-3 text-[15px]">
-              WhatsApp पर तैयार संदेश खुलेगा{!settings.helplineWhatsApp && ` · ${HELPLINE_SOON}`}
-            </p>
-          </div>
+          <p className="mt-3 text-sm text-muted">
+            WhatsApp पर तैयार संदेश खुलेगा{!settings.helplineWhatsApp && ` · ${HELPLINE_SOON}`}
+          </p>
         </div>
       </section>
 
-      <section id="taluka" className="band bg-white">
+      <section id="taluka" className="band border-t border-line bg-white">
         <div className="wrap">
           <h2 className="section-title">आप किस तालुके में हैं?</h2>
           <p className="text-[15px] text-muted">अपना तालुका चुनें और नज़दीकी पदाधिकारी से संपर्क करें</p>
@@ -53,13 +49,15 @@ export default async function Sampark() {
       </section>
 
       <section className="band">
-        <ul className="wrap grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="wrap grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {tiles.map((t) => (
             <li key={t.title}>
-              <Link href={t.href} className="card block h-full p-5 hover:border-saffron">
-                <span className="grid size-12 place-items-center rounded-xl bg-haldi text-crimson"><Icon name={t.icon} className="size-6" /></span>
-                <span className="mt-3 block text-lg font-bold">{t.title}</span>
-                <span className="block text-[15px] text-muted">{t.line}</span>
+              <Link href={t.href} className="card flex h-full items-center gap-4 p-5 transition-colors hover:border-muted lg:block">
+                <Icon name={t.icon} className="size-6 text-crimson" />
+                <span className="block lg:mt-4">
+                  <span className="block text-[17px] font-medium">{t.title}</span>
+                  <span className="block text-[15px] leading-snug text-muted">{t.line}</span>
+                </span>
               </Link>
             </li>
           ))}
@@ -68,7 +66,7 @@ export default async function Sampark() {
 
       <section id="structure" className="band bg-white">
         <div className="wrap">
-          <h2 className="section-title mb-5">संगठन संरचना</h2>
+          <h2 className="section-title mb-7">संगठन संरचना</h2>
           <StructureSteps />
         </div>
       </section>

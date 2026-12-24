@@ -28,17 +28,17 @@ export function TeamDirectory({ members }: { members: Member[] }) {
   }, [members, filter, query]);
 
   return (
-    <div className="wrap pb-12">
-      <div className="mx-auto grid max-w-[760px] gap-3 py-4">
+    <div className="wrap pb-16">
+      <div className="flex flex-col gap-3 border-y border-line py-4 md:flex-row md:items-center md:justify-between">
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="नाम, शहर या पद से खोजें"
           aria-label="नाम, शहर या पद से खोजें"
-          className="field rounded-full px-5"
+          className="field md:max-w-sm"
         />
-        <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="टीम चुनें">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="टीम चुनें">
           {filters.map((f) => (
             <button key={f.key} type="button" className="chip" aria-pressed={filter === f.key} onClick={() => setFilter(f.key)}>
               {f.label}
@@ -47,15 +47,11 @@ export function TeamDirectory({ members }: { members: Member[] }) {
         </div>
       </div>
       <div aria-live="polite">
-        {sections.length === 0 && (
-          <p className="rounded-card border-2 border-dashed border-saffron/60 bg-white p-5 text-center">इस खोज से कोई सदस्य नहीं मिला।</p>
-        )}
+        {sections.length === 0 && <p className="mt-8 rounded-card border border-line bg-white p-5 text-muted">इस खोज से कोई सदस्य नहीं मिला।</p>}
         {sections.map(([title, list]) => (
-          <section key={title}>
-            <h2 className="mb-4 mt-7 flex items-center gap-3 text-center text-xl text-crimson before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">
-              <span className="max-w-[80%]">{title}</span>
-            </h2>
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <section key={title} className="mt-10">
+            <h2 className="mb-4 font-title text-[21px] font-normal text-footer">{title}</h2>
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
               {list.map((m) => <MemberCard key={m.id} m={m} />)}
             </ul>
           </section>

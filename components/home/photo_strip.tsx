@@ -4,7 +4,7 @@ import { useRef, type KeyboardEvent } from "react";
 import { Icon } from "@/components/ui/icons";
 import type { Photo } from "@/lib/types";
 
-const nav = "grid size-12 place-items-center rounded-full border border-line bg-white text-crimson hover:border-saffron";
+const nav = "grid size-11 place-items-center rounded-full border border-line bg-white text-ink hover:border-muted";
 
 export function PhotoStrip({ photos }: { photos: Photo[] }) {
   const rail = useRef<HTMLUListElement>(null);
@@ -29,7 +29,7 @@ export function PhotoStrip({ photos }: { photos: Photo[] }) {
           </li>
         ))}
       </ul>
-      <div className="mt-4 flex justify-center gap-3">
+      <div className="mt-4 flex justify-end gap-2">
         <button type="button" className={nav} aria-label="पिछली फोटो" onClick={() => move(-1)}><Icon name="prev" /></button>
         <button type="button" className={nav} aria-label="अगली फोटो" onClick={() => move(1)}><Icon name="next" /></button>
       </div>

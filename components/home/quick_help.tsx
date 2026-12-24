@@ -92,17 +92,17 @@ export function QuickHelp() {
           aria-describedby={error ? `${id}-error` : undefined}
           onClick={() => (open ? setOpen(false) : show())}
           onKeyDown={onKey}
-          className={`flex h-[52px] w-full items-center justify-between gap-2 rounded-btn border bg-white pl-4 pr-3 text-left font-bold leading-none ${
-            error ? "border-crimson ring-2 ring-crimson" : open ? "border-saffron ring-2 ring-saffron" : "border-muted hover:border-saffron"
+          className={`flex h-12 w-full items-center justify-between gap-2 rounded-btn border bg-white pl-4 pr-3 text-left leading-none ${
+            error ? "border-crimson ring-1 ring-crimson" : open ? "border-saffron ring-1 ring-saffron" : "border-muted/60 hover:border-muted"
           }`}
         >
-          <span className={`truncate pb-1.5 pt-2.5 ${picked === null ? "text-muted" : "text-ink"}`}>
+          <span className={`truncate pb-1.5 pt-2 ${picked === null ? "text-muted" : "text-ink"}`}>
             {picked === null ? "अपना तालुका चुनें" : talukas[picked]?.name}
           </span>
           <Icon name="down" className={`size-5 text-crimson transition-transform ${open ? "rotate-180" : ""}`} />
         </button>
         {error && (
-          <p id={`${id}-error`} role="alert" className={`mt-1.5 text-sm font-bold leading-snug text-crimson lg:absolute lg:left-0 lg:top-full lg:mt-1 lg:whitespace-nowrap ${open ? "invisible" : ""}`}>
+          <p id={`${id}-error`} role="alert" className={`mt-1.5 text-sm font-medium leading-snug text-crimson lg:absolute lg:left-0 lg:top-full lg:mt-1 lg:whitespace-nowrap ${open ? "invisible" : ""}`}>
             पहले यहाँ अपना तालुका चुनें
           </p>
         )}
@@ -112,8 +112,8 @@ export function QuickHelp() {
           aria-label="तालुके"
           hidden={!open}
           style={{ maxHeight: place.height }}
-          className={`absolute inset-x-0 z-10 overflow-y-auto overscroll-contain rounded-card border border-line bg-white p-2 shadow-lg shadow-footer/15 ${
-            place.up ? "bottom-full mb-2" : "top-[60px]"
+          className={`absolute inset-x-0 z-10 overflow-y-auto overscroll-contain rounded-card border border-line bg-white p-2 shadow-lg shadow-footer/10 ${
+            place.up ? "bottom-full mb-2" : "top-14"
           }`}
         >
           {talukas.map((t, i) => (
@@ -124,7 +124,7 @@ export function QuickHelp() {
               aria-selected={i === picked}
               onClick={() => choose(i)}
               onPointerMove={() => setActive(i)}
-              className={`flex min-h-11 cursor-pointer items-center justify-between rounded-xl px-3 pt-1 font-bold ${i === active ? "bg-haldi" : ""} ${i === picked ? "text-crimson" : ""}`}
+              className={`flex min-h-11 cursor-pointer items-center justify-between rounded-lg px-3 pt-0.5 ${i === active ? "bg-cream" : ""} ${i === picked ? "font-medium text-crimson" : ""}`}
             >
               {t.name}
               {i === picked && <Icon name="check" />}
@@ -132,7 +132,7 @@ export function QuickHelp() {
           ))}
         </ul>
       </div>
-      <button type="submit" className="btn btn-crimson h-[52px] shrink-0">संपर्क देखें</button>
+      <button type="submit" className="btn btn-crimson h-12 shrink-0">संपर्क देखें</button>
     </form>
   );
 }

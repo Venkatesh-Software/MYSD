@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendarButton } from "@/components/events/calendar_button";
-import { EventCover } from "@/components/events/event_card";
+import { EventCover, hasCover } from "@/components/events/event_card";
 import { PhotoGrid } from "@/components/gallery/photo_grid";
 import { ContactCard, contactGrid } from "@/components/team/member";
-import { Empty, JsonLd, ShareButtons, TestBadge } from "@/components/ui/bits";
+import { Empty, JsonLd, ShareButtons } from "@/components/ui/bits";
 import { Icon } from "@/components/ui/icons";
 import { site } from "@/config/site";
 import { getData } from "@/lib/data";
@@ -57,37 +57,41 @@ export default async function EventPage({ params }: Props) {
         location: { "@type": "Place", name: event.place ?? "Dharashiv district", address: { "@type": "PostalAddress", addressLocality: talukaName(event.taluka) || event.place || "Dharashiv", addressRegion: "Maharashtra", addressCountry: "IN" } },
         organizer: { "@type": "Organization", name: site.name, url: site.url },
       }} />
-      <div className="relative h-44 md:h-72"><EventCover event={event} sizes="100vw" eager /></div>
-      <div className="wrap py-8">
-        <Link href="/aayojan" className="text-link">सभी आयोजन</Link>
-        <h1 className="mt-1 font-title text-[clamp(30px,4.6vw,48px)] text-footer">{event.title} {event.isTest && <TestBadge />}</h1>
-        <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="wrap pb-12 pt-6 md:pb-16 md:pt-8">
+        <Link href="/aayojan" className="text-link"><Icon name="prev" className="size-4" />सभी आयोजन</Link>
+        <h1 className="page-title mt-2">{event.title}</h1>
+        <p className="mt-3 max-w-[42em] text-[17px]">{event.summary}</p>
+        {hasCover(event) && (
+          <div className="relative mt-7 aspect-16/9 max-h-[460px] w-full overflow-hidden rounded-card">
+            <EventCover event={event} sizes="(min-width: 1120px) 1060px, 100vw" eager />
+          </div>
+        )}
+        <dl className="mt-7 grid border-b border-line sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-4">
           {rows.map((r) => (
-            <div key={r.label} className="card flex items-center gap-3 p-4">
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-haldi text-crimson"><Icon name={r.icon} /></span>
-              <div><dt className="text-sm text-muted">{r.label}</dt><dd className="font-bold leading-snug">{r.value}</dd></div>
+            <div key={r.label} className="flex items-start gap-3 border-t border-line py-4">
+              <Icon name={r.icon} className="mt-1 size-5 text-crimson" />
+              <div><dt className="text-sm text-muted">{r.label}</dt><dd className="font-medium leading-snug">{r.value}</dd></div>
             </div>
           ))}
         </dl>
-        <p className="mt-6 max-w-[42em] text-lg">{event.summary}</p>
-        {event.description && <p className="mt-3 max-w-[42em] whitespace-pre-line">{event.description}</p>}
-        <div className="mt-6 flex flex-wrap gap-3">
+        {event.description && <p className="mt-6 max-w-[42em] whitespace-pre-line">{event.description}</p>}
+        <div className="mt-7 flex flex-wrap gap-3">
           <ShareButtons title={event.title} path={path} />
           {!past && <CalendarButton event={event} />}
           {event.mapUrl && <a className="btn btn-white" href={event.mapUrl} target="_blank" rel="noopener noreferrer"><Icon name="pin" />Google Maps पर देखें</a>}
         </div>
       </div>
       {contacts.length > 0 && (
-        <section className="band bg-white">
+        <section className="band border-t border-line bg-white">
           <div className="wrap">
-            <h2 className="section-title mb-5">आयोजन के लिए संपर्क</h2>
+            <h2 className="section-title mb-6">आयोजन के लिए संपर्क</h2>
             <ul className={contactGrid}>{contacts.map((m) => <ContactCard key={m.id} m={m} />)}</ul>
           </div>
         </section>
       )}
-      <section id="photo" className="band">
+      <section id="photo" className="band border-t border-line">
         <div className="wrap">
-          <h2 className="section-title mb-5">फोटो</h2>
+          <h2 className="section-title mb-6">फोटो</h2>
           {photos.length ? <PhotoGrid photos={photos} /> : <Empty>फोटो आयोजन के बाद जोड़ी जाएंगी</Empty>}
         </div>
       </section>

@@ -29,14 +29,14 @@ export default async function Taluka({ params }: Props) {
   return (
     <>
       <PageHead title={`${t.name} तालुका संपर्क`} note="नज़दीकी पदाधिकारी से सीधे कॉल या WhatsApp पर संपर्क करें।">
-        <div className="mt-5 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap gap-3">
           <HelplineWhatsApp settings={settings} text="WhatsApp हेल्पलाइन" />
           <HelplineCall settings={settings} />
         </div>
       </PageHead>
-      <section className="band bg-white">
+      <section className="band border-t border-line bg-white">
         <div className="wrap">
-          <h2 className="section-title mb-5">{t.name} के पदाधिकारी</h2>
+          <h2 className="section-title mb-6">{t.name} के पदाधिकारी</h2>
           <TalukaContacts name={t.name} members={talukaContacts(members, t.slug)} />
           <div className="mt-8 flex flex-wrap gap-3">
             <ShareButtons title={`${t.name} तालुका संपर्क | ${site.name}`} path={`/sampark/taluka/${t.slug}`} />

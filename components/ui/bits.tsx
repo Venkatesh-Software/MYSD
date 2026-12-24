@@ -7,9 +7,7 @@ import { Icon } from "./icons";
 import { CopyLinkButton } from "./toast";
 
 export const TestBadge = () => (
-  <span className="inline-block rounded-md border border-saffron/50 bg-test px-1.5 align-middle font-latin text-[13px] font-extrabold leading-5 tracking-wide text-test-ink">
-    TEST
-  </span>
+  <span className="inline-block rounded bg-test px-1.5 align-middle font-latin text-[13px] font-semibold leading-5 text-test-ink">TEST</span>
 );
 
 /** The Mahesh chinh, always on a white circle. */
@@ -25,42 +23,43 @@ export const Chinh = ({ size, className = "", eager }: { size: number; className
   />
 );
 
-export const JaiMahesh = () => (
-  <span className="inline-block rounded-full bg-crimson px-4 py-1 font-bold text-white">जय महेश!</span>
-);
+export const JaiMahesh = () => <p className="mb-2 text-[17px] font-medium text-crimson">जय महेश!</p>;
 
 export const SectionHead = ({ title, note, href, linkText, test }: { title: string; note?: string; href?: string; linkText?: string; test?: boolean }) => (
-  <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
+  <div className="mb-7 flex items-center justify-between gap-4">
     <div>
       <h2 className="section-title">
         {title} {test && <TestBadge />}
       </h2>
-      {note && <p className="mt-1 text-[15px] text-muted">{note}</p>}
+      {note && <p className="text-[15px] text-muted">{note}</p>}
     </div>
-    {href && <Link href={href} className="text-link">{linkText}</Link>}
+    {href && (
+      <Link href={href} className="text-link shrink-0">
+        {linkText}
+        <Icon name="next" className="size-4" />
+      </Link>
+    )}
   </div>
 );
 
 export const PageHead = ({ title, note, children }: { title: string; note?: ReactNode; children?: ReactNode }) => (
-  <div className="bg-linear-to-b from-haldi to-cream">
-    <div className="wrap py-8 md:py-12">
-      <h1 className="font-title text-[clamp(30px,4.6vw,48px)] text-footer">{title}</h1>
-      {note && <p className="mt-2 max-w-[42em] text-ink">{note}</p>}
-      {children}
-    </div>
+  <div className="wrap pb-8 pt-10 md:pb-10 md:pt-14">
+    <h1 className="page-title">{title}</h1>
+    {note && <p className="mt-1.5 max-w-[42em] text-muted">{note}</p>}
+    {children}
   </div>
 );
 
 export const Empty = ({ children }: { children: ReactNode }) => (
-  <div className="rounded-card border-2 border-dashed border-saffron/60 bg-white p-5 text-ink">{children}</div>
+  <p className="rounded-card border border-line bg-white p-5 text-muted">{children}</p>
 );
 
 export const StructureSteps = () => (
-  <ol className="grid max-w-[680px] gap-2">
+  <ol className="grid gap-x-6 md:grid-cols-4">
     {structure.map((name, i) => (
-      <li key={name} className="flex items-center gap-3 rounded-btn border border-line bg-cream px-4 py-3 font-medium">
-        <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-crimson font-latin text-sm font-extrabold text-white">{i + 1}</span>
-        <span className="pt-0.5">{name}</span>
+      <li key={name} className="flex items-baseline gap-4 border-t border-line py-4 md:block md:border-t-2 md:border-saffron/50 md:py-5">
+        <span aria-hidden="true" className="font-title text-2xl font-medium text-crimson">{i + 1}</span>
+        <span className="block font-medium leading-relaxed md:mt-2">{name}</span>
       </li>
     ))}
   </ol>
@@ -68,8 +67,8 @@ export const StructureSteps = () => (
 
 export const ShareButtons = ({ title, path }: { title: string; path: string }) => (
   <>
-    <a className="btn btn-whatsapp" href={waShareLink(title, site.url + path)} target="_blank" rel="noopener noreferrer">
-      <Icon name="share" />WhatsApp पर शेयर करें
+    <a className="btn btn-white" href={waShareLink(title, site.url + path)} target="_blank" rel="noopener noreferrer">
+      <Icon name="whatsapp" className="size-5 text-whatsapp" />WhatsApp पर शेयर करें
     </a>
     <CopyLinkButton url={site.url + path} />
   </>

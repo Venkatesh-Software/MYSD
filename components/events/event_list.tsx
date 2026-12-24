@@ -25,7 +25,7 @@ export function EventList({ upcoming, past }: { upcoming: EventItem[]; past: Eve
           <button key={f.key} type="button" className="chip" aria-pressed={when === f.key} onClick={() => setWhen(f.key)}>{f.label}</button>
         ))}
       </div>
-      <div className="mb-6 mt-3 flex flex-wrap gap-2" role="group" aria-label="तालुका के अनुसार चुनें">
+      <div className="mb-8 mt-3 flex flex-wrap gap-2" role="group" aria-label="तालुका के अनुसार चुनें">
         {[{ slug: "all" as const, name: "सभी तालुके" }, ...talukas].map((t) => (
           <button key={t.slug} type="button" className="chip" aria-pressed={taluka === t.slug} onClick={() => setTaluka(t.slug)}>{t.name}</button>
         ))}
@@ -35,7 +35,7 @@ export function EventList({ upcoming, past }: { upcoming: EventItem[]; past: Eve
         {list.length ? (
           <ul className={eventGrid}>{list.map(({ e, isPast }) => <EventCard key={e.slug} event={e} past={isPast} />)}</ul>
         ) : (
-          <p className="rounded-card border-2 border-dashed border-saffron/60 bg-white p-5">
+          <p className="rounded-card border border-line bg-white p-5 text-muted">
             {when === "past" ? "अभी कोई पिछला आयोजन नहीं है" : "नए आयोजन जल्द घोषित होंगे"}
           </p>
         )}

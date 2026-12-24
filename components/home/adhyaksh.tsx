@@ -5,16 +5,16 @@ import type { Settings } from "@/lib/types";
 export function AdhyakshMessage({ settings }: { settings: Settings }) {
   const { adhyakshMessage: message, adhyakshName: name, adhyakshPhoto: photo } = settings;
   return (
-    <div className="card flex flex-col items-center gap-5 p-6 text-center sm:flex-row sm:text-left">
-      <Avatar photo={photo} name={name ?? "अध्यक्ष"} size={112} />
-      <div>
+    <div className="flex items-center gap-5 md:gap-8">
+      <Avatar photo={photo} name={name ?? "अध्यक्ष"} size={96} />
+      <div className="min-w-0">
         {message ? (
-          <blockquote className="whitespace-pre-line text-lg">{message}</blockquote>
+          <blockquote className="max-w-[40em] whitespace-pre-line font-title text-xl leading-relaxed">{message}</blockquote>
         ) : (
-          <p className="text-lg"><TestBadge /> जिला अध्यक्ष का संदेश जल्द जोड़ा जाएगा</p>
+          <p className="text-muted">जिला अध्यक्ष का संदेश जल्द जोड़ा जाएगा <TestBadge /></p>
         )}
-        {name && <p className="mt-3 font-title text-lg font-bold">{name}</p>}
-        <p className="font-bold text-crimson">जिला अध्यक्ष</p>
+        {name && <p className="mt-3 font-title text-lg font-medium">{name}</p>}
+        <p className="text-[15px] text-crimson">जिला अध्यक्ष</p>
       </div>
     </div>
   );

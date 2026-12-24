@@ -11,7 +11,7 @@ export default async function Events() {
   return (
     <>
       <PageHead title="आयोजन" note="आठों तालुकों के आगामी और पिछले आयोजन" />
-      <div className="wrap pb-14"><EventList {...sortEvents(events, todayIST())} /></div>
+      <div className="wrap pb-16"><EventList {...sortEvents(events, todayIST())} /></div>
     </>
   );
 }

@@ -3,10 +3,10 @@ import type { Settings } from "@/lib/types";
 import { Icon } from "./icons";
 import { ToastButton } from "./toast";
 
-type Props = { settings: Settings; className?: string; text?: string };
+type Props = { settings: Settings; className?: string; text?: string; tone?: string };
 
-export function HelplineWhatsApp({ settings, className = "", text = "WhatsApp पर संपर्क करें" }: Props) {
-  const cls = `btn btn-whatsapp ${className}`;
+export function HelplineWhatsApp({ settings, className = "", text = "WhatsApp पर संपर्क करें", tone = "btn-whatsapp" }: Props) {
+  const cls = `btn ${tone} ${className}`;
   const inner = <><Icon name="whatsapp" />{text}</>;
   return settings.helplineWhatsApp ? (
     <a className={cls} href={waLink(settings.helplineWhatsApp, HELP_MESSAGE)} target="_blank" rel="noopener noreferrer">{inner}</a>
@@ -15,8 +15,8 @@ export function HelplineWhatsApp({ settings, className = "", text = "WhatsApp �
   );
 }
 
-export function HelplineCall({ settings, className = "", text = "कॉल करें" }: Props) {
-  const cls = `btn btn-crimson ${className}`;
+export function HelplineCall({ settings, className = "", text = "कॉल करें", tone = "btn-crimson" }: Props) {
+  const cls = `btn ${tone} ${className}`;
   const inner = <><Icon name="call" />{text}</>;
   return settings.helplineCall ? (
     <a className={cls} href={telLink(settings.helplineCall)}>{inner}</a>

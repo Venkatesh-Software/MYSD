@@ -25,7 +25,7 @@ Seed content is in `data/*.ts`. To use a Google Sheet, make one tab per template
 3. Event `contactIds` are member names in small letters with underscores, for example `kunal_ladda`.
 4. An event `place` may stay empty until the venue is confirmed. Seva icons: drop, heart, book, tree, cow, pin, team, calendar.
 5. Photos go in `public/members/` and `public/gallery/`; the sheet holds only the file name.
-6. Mark sample rows with Y in `isTest` (`is_test` in the members tab). The demo ribbon and `noindex` go away
+6. Mark sample rows with Y in `isTest` (`is_test` in the members tab). `noindex` goes away
    when no test rows remain and `termConfirmed` is Y.
 
 If a sheet cannot be read during a build, seed data is used. If it fails on the live site,

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PhotoGrid } from "@/components/gallery/photo_grid";
-import { Empty, PageHead, TestBadge } from "@/components/ui/bits";
+import { Empty, PageHead } from "@/components/ui/bits";
 import { getData } from "@/lib/data";
 import { formatDate } from "@/lib/dates";
 import { pageMeta } from "@/lib/meta";
@@ -17,12 +17,12 @@ export default async function Gallery() {
   return (
     <>
       <PageHead title="गैलरी" note="हमारे आयोजनों और सेवा कार्यों की झलक" />
-      <div className="wrap grid gap-10 pb-14">
+      <div className="wrap grid gap-12 pb-16">
         {gallery.length === 0 && <Empty>फोटो जल्द जोड़ी जाएंगी</Empty>}
         {albums.map(({ event, photos }) => (
           <section key={event.slug}>
-            <h2 className="font-title text-xl md:text-2xl">
-              <Link href={`/aayojan/${event.slug}`} className="hover:text-crimson">{event.title}</Link> {event.isTest && <TestBadge />}
+            <h2 className="font-title text-[23px] font-normal">
+              <Link href={`/aayojan/${event.slug}`} className="hover:text-crimson">{event.title}</Link>
             </h2>
             <p className="mb-4 text-[15px] text-muted">{formatDate(event)} · {photos.length} फोटो</p>
             <PhotoGrid photos={photos} />
@@ -30,7 +30,7 @@ export default async function Gallery() {
         ))}
         {others.length > 0 && (
           <section>
-            <h2 className="mb-4 font-title text-xl md:text-2xl">अन्य फोटो</h2>
+            <h2 className="mb-4 font-title text-[23px] font-normal">अन्य फोटो</h2>
             <PhotoGrid photos={others} />
           </section>
         )}

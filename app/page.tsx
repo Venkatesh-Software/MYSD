@@ -9,7 +9,7 @@ import { HelplineWhatsApp } from "@/components/ui/helpline";
 import { Icon } from "@/components/ui/icons";
 import { site } from "@/config/site";
 import { getData } from "@/lib/data";
-import { PLACE_SOON, formatDate, sortEvents, todayIST } from "@/lib/dates";
+import { formatDate, sortEvents, todayIST } from "@/lib/dates";
 import { socialLinks } from "@/lib/links";
 import { pageMeta } from "@/lib/meta";
 import { talukas } from "@/lib/talukas";
@@ -37,39 +37,34 @@ export default async function Home() {
         sameAs: social.map((s) => s.href),
       }} />
 
-      <section className="bg-linear-160 from-haldi to-cream to-60%">
-        <div className="wrap grid items-center gap-7 py-8 bar:grid-cols-[1.15fr_.85fr] bar:py-14">
-          <div className="bar:order-last">
-            <Chinh size={320} eager className="mx-auto w-44 p-2 shadow-[0_0_0_10px_#fff3d6] bar:w-72" />
+      <section className="wrap grid items-center gap-8 py-10 bar:grid-cols-[1.3fr_.7fr] bar:py-16">
+        <Chinh size={320} eager className="w-28 bar:order-last bar:mx-auto bar:w-64" />
+        <div>
+          <JaiMahesh />
+          <h1 className="page-title">{site.name}</h1>
+          <p className="mt-1 text-lg text-crimson">{site.motto}</p>
+          <p className="mt-4 max-w-[34em] text-[17px]">आठ तालुकों के माहेश्वरी युवा एक साथ: सेवा कार्य, सांस्कृतिक आयोजन और ज़रूरत में एक दूसरे का साथ।</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/sampark" className="btn btn-crimson">मदद चाहिए? संपर्क करें</Link>
+            <Link href="/sampark/team" className="btn btn-white">हमारी टीम</Link>
           </div>
-          <div>
-            <JaiMahesh />
-            <h1 className="mt-3 font-title text-[clamp(30px,4.6vw,48px)] text-footer">{site.name}</h1>
-            <p className="mt-2 text-xl font-bold text-crimson">{site.motto}</p>
-            <p className="mt-2 max-w-[34em] text-lg">आठ तालुकों के माहेश्वरी युवा एक साथ: सेवा कार्य, सांस्कृतिक आयोजन और ज़रूरत में एक दूसरे का साथ।</p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link href="/sampark" className="btn btn-crimson">मदद चाहिए? संपर्क करें</Link>
-              <Link href="/sampark/team" className="btn btn-white">हमारी टीम</Link>
-            </div>
-            {next && (
-              <Link href={`/aayojan/${next.slug}`} className="card mt-5 flex max-w-md items-center gap-3 p-3 hover:border-saffron">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-haldi text-crimson"><Icon name="calendar" /></span>
-                <span className="min-w-0 leading-snug">
-                  <span className="block text-sm font-bold text-crimson">अगला आयोजन</span>
-                  <span className="block font-bold">{next.title} {next.isTest && <TestBadge />}</span>
-                  <span className="block text-sm text-muted">{formatDate(next)} · {next.place ?? PLACE_SOON}</span>
-                </span>
+          {next && (
+            <p className="mt-7 border-l-2 border-saffron pl-4 text-[15px] leading-relaxed">
+              <span className="block text-muted">अगला आयोजन</span>
+              <Link href={`/aayojan/${next.slug}`} className="inline-flex min-h-11 items-center gap-1.5 font-medium hover:text-crimson">
+                {next.title}, {formatDate(next)}
+                <Icon name="next" className="size-4 text-crimson" />
               </Link>
-            )}
-          </div>
+            </p>
+          )}
         </div>
       </section>
 
-      <section className="border-y border-line bg-white py-6 lg:py-8">
+      <section className="border-y border-line bg-white py-6">
         <div className="wrap grid gap-3 lg:grid-cols-[1fr_auto_auto] lg:items-center">
-          <h2 className="text-xl">धाराशिव जिले में हैं और मदद चाहिए?</h2>
+          <h2 className="text-lg">धाराशिव जिले में हैं और मदद चाहिए?</h2>
           <QuickHelp />
-          <HelplineWhatsApp settings={settings} text="WhatsApp हेल्पलाइन" className="h-[52px]" />
+          <HelplineWhatsApp settings={settings} text="WhatsApp हेल्पलाइन" className="h-12" />
         </div>
       </section>
 
@@ -87,12 +82,12 @@ export default async function Home() {
       <section id="seva" className="band bg-white">
         <div className="wrap">
           <SectionHead title="सेवा कार्य" test={seva.some((s) => s.isTest)} />
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
             {seva.map((s) => (
-              <li key={s.id} className="flex items-center gap-4 rounded-card border border-line bg-cream p-4">
-                <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-haldi text-crimson"><Icon name={s.icon} className="size-7" /></span>
+              <li key={s.id} className="flex gap-4 border-t border-line py-5">
+                <Icon name={s.icon} className="mt-1 size-6 text-crimson" />
                 <div>
-                  <h3 className="text-lg">{s.title}</h3>
+                  <h3 className="text-[17px]">{s.title}</h3>
                   <p className="text-[15px] text-muted">{s.line}</p>
                 </div>
               </li>
@@ -111,11 +106,11 @@ export default async function Home() {
       <section className="band bg-white">
         <div className="wrap">
           <SectionHead title="संख्या में" />
-          <dl className="grid grid-cols-3 gap-3">
+          <dl className="grid grid-cols-3 divide-x divide-line">
             {numbers.map((n) => (
-              <div key={n.label} className="flex flex-col-reverse items-center justify-end rounded-card border border-line bg-cream px-2 py-5 text-center">
-                <dt className="font-bold">{n.label} {n.test && <TestBadge />}</dt>
-                <dd className="font-title text-4xl font-bold text-crimson">{n.value}</dd>
+              <div key={n.label} className="flex flex-col-reverse justify-end px-4 first:pl-0 md:px-10">
+                <dt className="text-[15px] text-muted">{n.label} {n.test && <TestBadge />}</dt>
+                <dd className="font-title text-[44px] font-medium leading-tight text-footer">{n.value}</dd>
               </div>
             ))}
           </dl>
@@ -140,9 +135,8 @@ export default async function Home() {
 
       <section className="band">
         <div className="wrap">
-          <SectionHead title="हमारी टीम" />
-          <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">{preview.map((m) => <MemberCard key={m.id} m={m} />)}</ul>
-          <div className="mt-6 text-center"><Link href="/sampark/team" className="btn btn-crimson">पूरी टीम देखें</Link></div>
+          <SectionHead title="हमारी टीम" href="/sampark/team" linkText="पूरी टीम देखें" />
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">{preview.map((m) => <MemberCard key={m.id} m={m} />)}</ul>
         </div>
       </section>
     </>
